@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ken Spiro - Jewish History That Speaks to You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: #183333;
+      color: #e0e5dd;
+      font-family: 'Georgia', serif;
+      margin: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .logo {
+      font-size: 2em;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+    nav a {
+      color: #e0e5dd;
+      text-decoration: none;
+      font-size: 1.1em;
+      letter-spacing: 1px;
+      font-family: 'Georgia', serif;
+    }
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    .hero-text {
+      flex: 1.2;
+    }
+    .hero-title {
+      font-size: 3.2em;
+      font-weight: bold;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .hero-subtitle {
+      font-size: 1.25em;
+      margin-bottom: 28px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+    .hero-actions button {
+      background: transparent;
+      color: #e0e5dd;
+      border: 2px solid #e0e5dd;
+      padding: 12px 28px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      font-family: 'Georgia', serif;
+      transition: background .22s;
+    }
+    .hero-actions button:hover {
+      background: #254746;
+    }
+    .hero-img {
+      flex: 1;
+      min-width: 320px;
+      max-width: 370px;
+      height: 220px;
+      background: #46605C;
+      border-radius: 12px;
+      margin-top: 8px;
+      background-image: url('ken-image.jpg'); /* placeholder path */
+      background-size: cover;
+      background-position: center;
+    }
+    .sections {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr 1.5fr;
+      gap: 34px;
+      margin-bottom: 36px;
+    }
+    .section {
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 1.6em;
+      font-weight: bold;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .video-thumb {
+      width: 100%;
+      height: 120px;
+      border-radius: 8px;
+      background: #46605C;
+      position: relative;
+      background-image: url('video-thumb.jpg'); /* placeholder path */
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 8px;
+    }
+    .play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(24,51,51,0.8);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .play-btn:after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 18px solid #e0e5dd;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+    }
+    .featured-book {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .book-cover {
+      width: 80px;
+      height: 110px;
+      background: #254746;
+      border-radius: 8px;
+      background-image: url('destiny-book.jpg'); /* placeholder path */
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+    .book-title {
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    .podcast-episodes, .lectures-courses {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .podcast-episodes button, .lectures-courses button {
+      background: #254746;
+      color: #e0e5dd;
+      border: none;
+      border-radius: 7px;
+      padding: 14px 24px;
+      font-size: 1em;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      min-width: 140px;
+      transition: background .2s;
+    }
+    .podcast-episodes button:hover, .lectures-courses button:hover {
+      background: #46605C;
+    }
+    .about-section {
+      margin-top: 18px;
+    }
+    .about-img {
+      width: 120px;
+      height: 120px;
+      background: #46605C;
+      border-radius: 12px;
+      background-image: url('ken-about.jpg'); /* placeholder path */
+      background-size: cover;
+      background-position: center;
+      float: left;
+      margin-right: 18px;
+      margin-bottom: 8px;
+    }
+    .quote-section {
+      font-size: 1.4em;
+      font-style: italic;
+      margin-top: 28px;
+      letter-spacing: 1px;
+      border-top: 1px solid #254746;
+      padding-top: 24px;
+    }
+    @media (max-width: 900px) {
+      .sections {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .hero {
+        flex-direction: column;
+      }
+      .hero-img {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: 180px;
+      }
+      .about-img {
+        float: none;
+        display: block;
+        margin: 0 auto 12px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">KEN SPIRO</div>
+      <nav>
+        <a href="#">HOME</a>
+        <a href="#">ABOUT</a>
+        <a href="#">LECTURES</a>
+        <a href="#">BOOKS</a>
+        <a href="#">VIDEOS</a>
+        <a href="#">PODCAST</a>
+        <a href="#">EVENTS</a>
+        <a href="#">CONTACT</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-title">Jewish History<br>That Speaks to You</div>
+        <div class="hero-subtitle">
+          RABBI KEN SPIRO – Historian, Author, Speaker
+        </div>
+        <div class="hero-actions">
+          <button>WATCH LECTURES</button>
+          <button>BOOK KEN TO SPEAK</button>
+        </div>
+      </div>
+      <div class="hero-img"></div>
+    </section>
+    <section class="sections">
+      <div class="section">
+        <div class="section-title">Latest Video</div>
+        <div class="video-thumb">
+          <div class="play-btn"></div>
+        </div>
+        <div>Antisemitism: Exploring the Longest Hatred</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Featured Book</div>
+        <div class="featured-book">
+          <div class="book-cover"></div>
+          <div class="book-title">Destiny</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Podcast Episode</div>
+        <div class="podcast-episodes">
+          <button>Jewish History</button>
+          <button>Modern Israel</button>
+          <button>Ethics</button>
+        </div>
+        <div class="section-title" style="margin-top:14px;">Lectures &amp; Courses</div>
+        <div class="lectures-courses">
+          <button>Jewish History</button>
+          <button>Modern Israel</button>
+          <button>Jewish Values</button>
+          <button>Ethics</button>
+        </div>
+      </div>
+    </section>
+    <section class="about-section section">
+      <div class="section-title">About</div>
+      <div class="about-img"></div>
+      <div>
+        Historian and rabbi. Ken Spiro has lectured and toured on Jewish history for over 35 years. He is the author of
+      </div>
+    </section>
+    <section class="quote-section">
+      “Riveting! An amazing teacher and speaker with the intellectual dent..."
+    </section>
+  </div>
+</body>
+</html>
